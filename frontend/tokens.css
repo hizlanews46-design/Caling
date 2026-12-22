@@ -1,0 +1,231 @@
+/* dsaialap Shared Web Design Tokens
+ * Single source of truth for web portals (/, /developers, /b2b, /404).
+ * Themes:
+ *   - OLED Dark (default, :root / html[data-theme="dark"]): true #000000 canvas
+ *   - High Contrast Light (html[data-theme="light"]): pure #ffffff canvas, #000000 ink
+ * Mirrors Nilkantha teal identity with WCAG AA/AAA verified pairings.
+ */
+
+:root,
+html[data-theme="dark"] {
+  color-scheme: dark;
+
+  /* OLED true-black surface scale */
+  --canvas: #000000;
+  --surface: #0a0a0a;
+  --surface-raised: #141414;
+  --code-bg: #050505;
+  --code-bar: #101010;
+  --header-bg: rgba(0, 0, 0, 0.94);
+
+  /* High-contrast borders & text on OLED black */
+  --border: rgba(245, 251, 249, 0.18);
+  --hairline: rgba(245, 251, 249, 0.12);
+  --border-strong: #87aba2;
+  --text: #f5fbf9;
+  --muted: #b6d1ca;
+
+  /* Tactile glass surfaces */
+  --glass-bg: rgba(10, 10, 10, 0.78);
+  --glass-border: rgba(245, 251, 249, 0.16);
+  --glass-blur: blur(16px);
+
+  /* Brand accent (Nilkantha kingfisher teal) */
+  --accent: #3be0be;
+  --accent-ink: #031511;
+
+  /* Semantic & transport colors */
+  --ok: #5ef290;
+  --warn: #fcd34d;
+  --bad: #ff8080;
+  --info: #7ab8ff;
+  --mesh: #45ebd0;
+  --voip: #bfa6ff;
+  --gsm: #fcd34d;
+
+  /* Callouts */
+  --info-bg: rgba(122, 184, 255, 0.12);
+  --info-border: #7ab8ff;
+  --info-text: #e3f0ff;
+  --warn-bg: rgba(252, 211, 77, 0.12);
+  --warn-border: #fcd34d;
+  --warn-text: #fff4c7;
+
+  /* Audience badge & elevation */
+  --audience-bg: #141414;
+  --audience-text: #3be0be;
+  --shadow-drawer: 0 24px 64px rgba(0, 0, 0, 0.8);
+
+  /* Layout */
+  --header-h: 64px;
+
+  /* Spacing scale (4 / 8 / 12 / 16 / 24 / 32) */
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 24px;
+  --space-6: 32px;
+
+  /* Radii scale (8 / 12 / 16 / 999) */
+  --radius-sm: 8px;
+  --radius-md: 12px;
+  --radius-lg: 16px;
+  --radius-full: 999px;
+
+  /* Typography with Bangla fallback chain */
+  --font-display: "Plus Jakarta Sans", "Noto Sans Bengali", "Hind Siliguri", system-ui, -apple-system, sans-serif;
+  --font-sans: "Plus Jakarta Sans", "Noto Sans Bengali", "Hind Siliguri", "Kalpurush", system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+
+  /* Motion budget (150 - 250 ms) */
+  --motion-fast: 150ms;
+  --motion-normal: 200ms;
+  --motion-slow: 250ms;
+  --motion-curve: cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+html[data-theme="light"] {
+  color-scheme: light;
+
+  /* High-contrast pure white surface scale */
+  --canvas: #ffffff;
+  --surface: #ffffff;
+  --surface-raised: #edf2f0;
+  --code-bg: #070d0b;
+  --code-bar: #0f1b18;
+  --header-bg: rgba(255, 255, 255, 0.94);
+
+  /* High-contrast ink & crisp borders */
+  --border: rgba(0, 0, 0, 0.22);
+  --hairline: rgba(0, 0, 0, 0.14);
+  --border-strong: #263632;
+  --text: #000000;
+  --muted: #1f2e2a;
+
+  /* Tactile glass surfaces */
+  --glass-bg: rgba(255, 255, 255, 0.86);
+  --glass-border: rgba(0, 0, 0, 0.16);
+  --glass-blur: blur(16px);
+
+  /* Deep high-contrast Nilkantha teal accent (>= 9:1 on #ffffff) */
+  --accent: #074f43;
+  --accent-ink: #ffffff;
+
+  /* High-contrast semantic & transport colors */
+  --ok: #0d4f26;
+  --warn: #6e2f00;
+  --bad: #920e0e;
+  --info: #0f3a9e;
+  --mesh: #074f43;
+  --voip: #4c1d95;
+  --gsm: #6e2f00;
+
+  /* High-contrast callouts */
+  --info-bg: #eef4ff;
+  --info-border: #0f3a9e;
+  --info-text: #0a2666;
+  --warn-bg: #fff8e6;
+  --warn-border: #6e2f00;
+  --warn-text: #4a2000;
+
+  --audience-bg: #e1f0ec;
+  --audience-text: #063d34;
+  --shadow-drawer: 0 24px 64px rgba(0, 0, 0, 0.28);
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Smooth theme switch on surfaces (disabled under prefers-reduced-motion) */
+body {
+  background-color: var(--canvas);
+  color: var(--text);
+  transition:
+    background-color var(--motion-fast) var(--motion-curve),
+    color var(--motion-fast) var(--motion-curve);
+}
+
+/* Shared accessible theme switcher button */
+.theme-toggle-btn {
+  min-width: 48px;
+  min-height: 48px;
+  padding: 0 12px;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border-strong);
+  background: var(--surface);
+  color: var(--text);
+  font-family: inherit;
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 1;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  cursor: pointer;
+  white-space: nowrap;
+  flex-shrink: 0;
+  transition:
+    background-color var(--motion-fast) var(--motion-curve),
+    border-color var(--motion-fast) var(--motion-curve),
+    color var(--motion-fast) var(--motion-curve);
+}
+
+.theme-toggle-btn:hover {
+  background: var(--surface-raised);
+}
+
+.theme-toggle-btn:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+.theme-toggle-btn svg {
+  width: 20px;
+  height: 20px;
+  flex-shrink: 0;
+}
+
+/* Zero-JS icon swap based on active data-theme */
+.theme-toggle-btn .icon-sun {
+  display: block;
+}
+.theme-toggle-btn .icon-moon {
+  display: none;
+}
+html[data-theme="light"] .theme-toggle-btn .icon-sun {
+  display: none;
+}
+html[data-theme="light"] .theme-toggle-btn .icon-moon {
+  display: block;
+}
+
+/* Floating corner wrapper for standalone pages without a header bar */
+.theme-corner {
+  position: fixed;
+  top: 16px;
+  right: 16px;
+  z-index: 40;
+}
+
+@media (max-width: 640px) {
+  .theme-corner .theme-label {
+    display: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root,
+  html[data-theme="dark"],
+  html[data-theme="light"] {
+    --motion-fast: 0.01ms;
+    --motion-normal: 0.01ms;
+    --motion-slow: 0.01ms;
+  }
+  body,
+  .theme-toggle-btn {
+    transition: none;
+  }
+}

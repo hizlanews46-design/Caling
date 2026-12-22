@@ -1,0 +1,87 @@
+name: Web UX & Accessibility Verify
+
+on:
+  push:
+    paths:
+      - "frontend/**"
+      - "scripts/verify-design-tokens.mjs"
+      - "scripts/ux-verify.mjs"
+      - "lighthouserc.json"
+      - ".github/workflows/web-ux-verify.yml"
+  pull_request:
+    paths:
+      - "frontend/**"
+      - "scripts/verify-design-tokens.mjs"
+      - "scripts/ux-verify.mjs"
+      - "lighthouserc.json"
+      - ".github/workflows/web-ux-verify.yml"
+  workflow_dispatch:
+
+jobs:
+  ux-audit:
+    name: Contrast, Playwright, axe-core & Lighthouse
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+          cache: npm
+          cache-dependency-path: package-lock.json
+
+      - name: Audit Design Tokens & ARB Parity
+        run: node scripts/verify-design-tokens.mjs
+
+      - name: Install workspace dependencies
+        run: npm ci
+
+      - name: Build backend
+        run: npm run build
+
+      - name: Start backend server
+        env:
+          PORT: "3000"
+          NODE_ENV: "development"
+          LOG_LEVEL: "silent"
+          ENABLE_CPAAS_LAYER: "false"
+          ENABLE_TELECOM_FRAMEWORK: "false"
+        run: |
+          node backend/dist/index.js &
+          SERVER_PID=$!
+          echo "SERVER_PID=$SERVER_PID" >> "$GITHUB_ENV"
+          for i in $(seq 1 30); do
+            if curl -sf http://127.0.0.1:3000/health > /dev/null; then
+              echo "Backend ready (attempt ${i}/30)"
+              exit 0
+            fi
+            sleep 1
+          done
+          echo "Backend failed to start"
+          exit 1
+
+      - name: Install Playwright, axe-core & Lighthouse CI
+        run: |
+          npm install --no-save playwright @axe-core/playwright @lhci/cli
+          npx playwright install --with-deps chromium
+
+      - name: Run Playwright + axe-core checks
+        run: node scripts/ux-verify.mjs
+
+      - name: Run Lighthouse CI
+        run: npx lhci autorun
+
+      - name: Upload UX & Lighthouse Artifacts
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: web-ux-reports-${{ github.run_number }}
+          path: artifacts/
+          retention-days: 14
+
+      - name: Stop backend server
+        if: always()
+        run: |
+          if [ -n "${SERVER_PID:-}" ]; then kill "$SERVER_PID" || true; fi

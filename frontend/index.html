@@ -1,0 +1,771 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>dsaialap — Encrypted Cloud, Mesh &amp; SIM Calling</title>
+    <meta
+      name="description"
+      content="Stay connected with end-to-end encrypted messaging, 200m off-grid mesh calling, and automatic VoIP-to-SIM fallback in one lightweight platform."
+    />
+    <link rel="canonical" href="https://dsaialap.banglarvoice24news.com/" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <meta name="theme-color" content="#000000" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="dsaialap" />
+    <meta property="og:title" content="dsaialap — Encrypted Cloud, Mesh &amp; SIM Calling" />
+    <meta
+      property="og:description"
+      content="Stay connected with end-to-end encrypted messaging, 200m off-grid mesh calling, and automatic VoIP-to-SIM fallback in one lightweight platform."
+    />
+    <meta property="og:url" content="https://dsaialap.banglarvoice24news.com/" />
+    <meta property="og:image" content="https://dsaialap.banglarvoice24news.com/og-image.svg" />
+    <meta property="og:image:alt" content="dsaialap hybrid E2EE communication platform preview card" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="dsaialap — Encrypted Cloud, Mesh &amp; SIM Calling" />
+    <meta
+      name="twitter:description"
+      content="Stay connected with end-to-end encrypted messaging, 200m off-grid mesh calling, and automatic VoIP-to-SIM fallback in one lightweight platform."
+    />
+    <meta name="twitter:image" content="https://dsaialap.banglarvoice24news.com/og-image.svg" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Noto+Sans+Bengali:wght@400;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "SoftwareApplication",
+            "name": "dsaialap",
+            "applicationCategory": "CommunicationApplication",
+            "operatingSystem": "Android, Web",
+            "url": "https://dsaialap.banglarvoice24news.com/",
+            "description": "Hybrid end-to-end encrypted messaging, 200m off-grid BLE and Wi-Fi Direct mesh calling, and automatic VoIP-to-SIM fallback.",
+            "offers": {
+              "@type": "Offer",
+              "price": "0",
+              "priceCurrency": "USD"
+            }
+          },
+          {
+            "@type": "FAQPage",
+            "mainEntity": [
+              {
+                "@type": "Question",
+                "name": "Does voice or video media pass through the dsaialap signaling server?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "No. Voice and video flow peer-to-peer over WebRTC or through an external TURN relay using short-lived credentials from /api/calls/ice-servers."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "How does dsaialap work without mobile internet?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "When cloud connectivity drops, dsaialap supports off-grid BLE/Wi-Fi Direct mesh communication within 200m and automatic fallback to native SIM dialing."
+                }
+              }
+            ]
+          }
+        ]
+      }
+    </script>
+    <link rel="stylesheet" href="/tokens.css" />
+    <script>
+      try {
+        var saved = localStorage.getItem("dsaialap-docs-theme");
+        var theme = saved === "light" || saved === "dark"
+          ? saved
+          : (window.matchMedia && window.matchMedia("(prefers-color-scheme: light)").matches ? "light" : "dark");
+        document.documentElement.setAttribute("data-theme", theme);
+        var meta = document.querySelector('meta[name="theme-color"]');
+        if (meta) meta.setAttribute("content", theme === "light" ? "#ffffff" : "#000000");
+      } catch (_) {}
+    </script>
+    <style>
+      *, *::before, *::after { box-sizing: border-box; }
+      html { scroll-behavior: smooth; }
+      body {
+        margin: 0;
+        font-family: var(--font-sans);
+        background: var(--canvas);
+        color: var(--text);
+        min-height: 100vh;
+        -webkit-font-smoothing: antialiased;
+      }
+
+      /* Top bar: strict 3-zone contract */
+      .topbar {
+        position: sticky;
+        top: 0;
+        z-index: 50;
+        height: 64px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 32px;
+        padding: 0 clamp(16px, 4vw, 48px);
+        background: var(--glass-bg);
+        backdrop-filter: var(--glass-blur);
+        -webkit-backdrop-filter: var(--glass-blur);
+        border-bottom: 1px solid var(--hairline);
+      }
+      .brand {
+        font-family: var(--font-display);
+        font-size: 19px;
+        font-weight: 700;
+        letter-spacing: -0.025em;
+        color: var(--text);
+        text-decoration: none;
+        white-space: nowrap;
+        flex-shrink: 0;
+      }
+      .nav-links {
+        display: flex;
+        align-items: center;
+        gap: 28px;
+      }
+      .nav-links a {
+        color: var(--muted);
+        text-decoration: none;
+        font-size: 14px;
+        font-weight: 500;
+        white-space: nowrap;
+        flex-shrink: 0;
+        transition: color var(--motion-fast) var(--motion-curve);
+      }
+      .nav-links a:hover,
+      .nav-links a:focus-visible {
+        color: var(--text);
+        text-decoration: underline;
+        text-underline-offset: 6px;
+      }
+      .nav-cta {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        min-height: 40px;
+        padding: 0 18px;
+        border-radius: var(--radius-sm);
+        background: var(--accent);
+        color: var(--accent-ink);
+        border: 1px solid var(--accent);
+        font-size: 14px;
+        font-weight: 700;
+        text-decoration: none;
+        white-space: nowrap;
+        flex-shrink: 0;
+        transition: transform var(--motion-fast) var(--motion-curve), opacity var(--motion-fast) var(--motion-curve);
+      }
+      .nav-cta:hover { opacity: 0.92; }
+      .nav-cta:active { transform: scale(0.98); }
+      .nav-cta:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+
+      .container {
+        max-width: 1180px;
+        margin: 0 auto;
+        padding: 0 clamp(20px, 4vw, 48px);
+      }
+
+      /* Hero section */
+      .hero {
+        padding: clamp(56px, 9vw, 112px) 0 clamp(48px, 6vw, 80px);
+        border-bottom: 1px solid var(--hairline);
+      }
+      .hero-toolbar {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 16px;
+        flex-wrap: wrap;
+        margin-bottom: 32px;
+      }
+      .meta-line {
+        margin: 0;
+        font-size: 13px;
+        font-weight: 500;
+        color: var(--muted);
+        letter-spacing: 0.01em;
+      }
+      .hero-grid {
+        display: grid;
+        grid-template-columns: minmax(0, 1.35fr) minmax(0, 0.95fr);
+        gap: clamp(32px, 5vw, 64px);
+        align-items: end;
+      }
+      h1 {
+        font-family: var(--font-display);
+        font-size: clamp(2.5rem, 5.2vw, 4.25rem);
+        line-height: 1.04;
+        letter-spacing: -0.035em;
+        font-weight: 700;
+        margin: 0;
+        text-wrap: balance;
+      }
+      h1 .accent { color: var(--accent); }
+      .hero-aside {
+        display: flex;
+        flex-direction: column;
+        gap: 24px;
+      }
+      .lead {
+        margin: 0;
+        font-size: 17px;
+        line-height: 1.65;
+        color: var(--muted);
+        max-width: 52ch;
+      }
+      .actions {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 12px;
+      }
+      a.btn {
+        text-decoration: none;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        min-height: 48px;
+        padding: 0 24px;
+        border-radius: var(--radius-sm);
+        font-weight: 600;
+        font-size: 15px;
+        white-space: nowrap;
+        flex-shrink: 0;
+        cursor: pointer;
+        transition:
+          background-color var(--motion-fast) var(--motion-curve),
+          border-color var(--motion-fast) var(--motion-curve),
+          transform var(--motion-fast) var(--motion-curve);
+      }
+      a.btn:active { transform: scale(0.985); }
+      a.btn:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+      a.btn-primary {
+        background: var(--accent);
+        color: var(--accent-ink);
+        border: 1px solid var(--accent);
+      }
+      a.btn-ghost {
+        background: var(--surface);
+        color: var(--text);
+        border: 1px solid var(--border-strong);
+      }
+      a.btn-ghost:hover { background: var(--surface-raised); }
+
+      /* Architectural metric strip */
+      .spec-strip {
+        display: grid;
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+        border-top: 1px solid var(--hairline);
+        margin-top: 48px;
+        padding-top: 28px;
+        gap: 24px;
+      }
+      .spec-item { display: flex; flex-direction: column; gap: 6px; }
+      .spec-value {
+        font-family: var(--font-mono);
+        font-size: clamp(1.35rem, 2.2vw, 1.85rem);
+        font-weight: 600;
+        color: var(--text);
+        letter-spacing: -0.02em;
+      }
+      .spec-label { font-size: 13px; color: var(--muted); }
+
+      /* Section rhythm */
+      section.block {
+        padding: clamp(56px, 7vw, 88px) 0;
+        border-bottom: 1px solid var(--hairline);
+      }
+      .section-head {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr);
+        gap: 24px;
+        align-items: end;
+        margin-bottom: 40px;
+      }
+      .section-head h2 {
+        font-family: var(--font-display);
+        font-size: clamp(1.75rem, 3vw, 2.5rem);
+        line-height: 1.12;
+        letter-spacing: -0.025em;
+        font-weight: 700;
+        margin: 0;
+        text-wrap: balance;
+      }
+      .section-head p {
+        margin: 0;
+        color: var(--muted);
+        font-size: 16px;
+        line-height: 1.65;
+        max-width: 58ch;
+      }
+
+      /* Three-column editorial grid */
+      .pillars {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 1px;
+        background: var(--hairline);
+        border: 1px solid var(--border);
+        border-radius: var(--radius-lg);
+        overflow: hidden;
+      }
+      .pillar {
+        background: var(--surface);
+        padding: 32px 28px;
+        display: flex;
+        flex-direction: column;
+        gap: 14px;
+      }
+      .pillar-index {
+        font-family: var(--font-mono);
+        font-size: 13px;
+        color: var(--accent);
+        font-weight: 600;
+      }
+      .pillar h3 {
+        margin: 0;
+        font-size: 20px;
+        letter-spacing: -0.015em;
+        font-weight: 700;
+      }
+      .pillar p {
+        margin: 0;
+        color: var(--muted);
+        font-size: 15px;
+        line-height: 1.6;
+      }
+      .pillar-meta {
+        margin-top: auto;
+        padding-top: 16px;
+        border-top: 1px solid var(--hairline);
+        font-size: 13px;
+        font-family: var(--font-mono);
+        color: var(--text);
+      }
+
+      /* Interactive route failover selector */
+      .route-controls {
+        display: inline-flex;
+        flex-wrap: wrap;
+        gap: 6px;
+        padding: 6px;
+        border-radius: var(--radius-md);
+        border: 1px solid var(--border);
+        background: var(--surface-raised);
+        margin-bottom: 24px;
+      }
+      .route-tab {
+        min-height: 40px;
+        padding: 0 18px;
+        border: 1px solid transparent;
+        border-radius: var(--radius-sm);
+        background: transparent;
+        color: var(--muted);
+        font: inherit;
+        font-size: 14px;
+        font-weight: 600;
+        cursor: pointer;
+        white-space: nowrap;
+        transition:
+          background-color var(--motion-fast) var(--motion-curve),
+          color var(--motion-fast) var(--motion-curve),
+          border-color var(--motion-fast) var(--motion-curve);
+      }
+      .route-tab[aria-selected="true"] {
+        background: var(--surface);
+        color: var(--text);
+        border-color: var(--border-strong);
+      }
+      .route-tab:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+      .route-panel {
+        border: 1px solid var(--border);
+        border-radius: var(--radius-lg);
+        background: var(--surface);
+        padding: 32px;
+        display: grid;
+        grid-template-columns: minmax(0, 1.3fr) minmax(0, 0.9fr);
+        gap: 32px;
+        align-items: center;
+      }
+      .route-panel h3 {
+        margin: 0 0 10px;
+        font-size: 22px;
+        letter-spacing: -0.02em;
+      }
+      .route-panel p {
+        margin: 0;
+        color: var(--muted);
+        line-height: 1.65;
+        font-size: 15px;
+      }
+      .route-facts {
+        display: grid;
+        gap: 12px;
+      }
+      .route-fact {
+        display: flex;
+        justify-content: space-between;
+        align-items: baseline;
+        gap: 16px;
+        padding-bottom: 12px;
+        border-bottom: 1px solid var(--hairline);
+        font-size: 14px;
+      }
+      .route-fact:last-child { border-bottom: none; padding-bottom: 0; }
+      .route-fact dt { color: var(--muted); }
+      .route-fact dd {
+        margin: 0;
+        font-family: var(--font-mono);
+        font-weight: 600;
+        color: var(--text);
+        text-align: right;
+      }
+
+      /* Accordion FAQ */
+      .faq-list {
+        border-top: 1px solid var(--border);
+      }
+      details.faq-item {
+        border-bottom: 1px solid var(--hairline);
+      }
+      details.faq-item summary {
+        list-style: none;
+        cursor: pointer;
+        padding: 22px 0;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 16px;
+        font-size: 17px;
+        font-weight: 600;
+        color: var(--text);
+        min-height: 48px;
+      }
+      details.faq-item summary::-webkit-details-marker { display: none; }
+      details.faq-item summary:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+      details.faq-item summary::after {
+        content: "+";
+        font-family: var(--font-mono);
+        font-size: 20px;
+        color: var(--accent);
+        flex-shrink: 0;
+      }
+      details.faq-item[open] summary::after { content: "−"; }
+      details.faq-item p {
+        margin: 0 0 22px;
+        color: var(--muted);
+        line-height: 1.65;
+        max-width: 72ch;
+      }
+
+      /* Footer */
+      footer {
+        padding: 40px 0 56px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 24px;
+        flex-wrap: wrap;
+        font-size: 14px;
+        color: var(--muted);
+      }
+      footer a {
+        color: var(--text);
+        text-decoration: none;
+        font-weight: 500;
+      }
+      footer a:hover { text-decoration: underline; text-underline-offset: 4px; }
+      .footer-links { display: flex; gap: 20px; flex-wrap: wrap; }
+      code {
+        font-family: var(--font-mono);
+        color: var(--accent);
+        background: var(--surface-raised);
+        padding: 2px 6px;
+        border-radius: 5px;
+        font-size: 0.92em;
+      }
+
+      @media (max-width: 960px) {
+        .hero-grid,
+        .section-head,
+        .route-panel { grid-template-columns: 1fr; }
+        .pillars { grid-template-columns: 1fr; }
+        .spec-strip { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      }
+      @media (max-width: 720px) {
+        .nav-links { display: none; }
+        .topbar { gap: 16px; }
+      }
+    </style>
+  </head>
+  <body>
+    <header class="topbar">
+      <a class="brand" href="/">dsaialap</a>
+      <nav class="nav-links" aria-label="Primary navigation">
+        <a href="#architecture">Architecture</a>
+        <a href="#routing">Routing</a>
+        <a href="#security">Security</a>
+        <a href="/developers">Developers</a>
+      </nav>
+      <a class="nav-cta" href="/b2b">B2B Portal</a>
+    </header>
+
+    <main class="container">
+      <section class="hero">
+        <div class="hero-toolbar">
+          <p class="meta-line">End-to-End Encrypted &middot; Off-Grid Mesh &middot; Carrier-Ready Fallback</p>
+          <button
+            id="theme-toggle"
+            class="theme-toggle-btn"
+            type="button"
+            data-theme-toggle
+            aria-label="Switch to high contrast light mode"
+            aria-pressed="false"
+          >
+            <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="12" cy="12" r="4"></circle>
+              <path d="M12 2v2M12 20v2m-7.07-14.93 1.41 1.41m11.32 11.32 1.41 1.41M2 12h2m16 0h2M4.93 19.07l1.41-1.41m11.32-11.32 1.41-1.41"></path>
+            </svg>
+            <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+            </svg>
+            <span class="theme-label">High Contrast</span>
+          </button>
+        </div>
+
+        <div class="hero-grid">
+          <h1>Private calling engineered to <span class="accent">never drop</span>.</h1>
+          <div class="hero-aside">
+            <p class="lead">
+              Encrypted cloud messaging, 200m peer-to-peer BLE and Wi-Fi Direct mesh voice, and
+              automatic VoIP-to-SIM handoff — unified in one calm, transparent communications engine.
+            </p>
+            <div class="actions">
+              <a class="btn btn-primary" href="/b2b">Open B2B Console</a>
+              <a class="btn btn-ghost" href="/developers">API Documentation</a>
+              <a class="btn btn-ghost" href="/health">Health Check</a>
+            </div>
+          </div>
+        </div>
+
+        <div class="spec-strip" role="list">
+          <div class="spec-item" role="listitem">
+            <span class="spec-value tabular-nums">AES-256-GCM</span>
+            <span class="spec-label">HKDF-salted CDR encryption at rest</span>
+          </div>
+          <div class="spec-item" role="listitem">
+            <span class="spec-value tabular-nums">200 m</span>
+            <span class="spec-label">Off-grid BLE &amp; Wi-Fi Direct range</span>
+          </div>
+          <div class="spec-item" role="listitem">
+            <span class="spec-value tabular-nums">0% Media</span>
+            <span class="spec-label">Voice/video stays off signaling nodes</span>
+          </div>
+          <div class="spec-item" role="listitem">
+            <span class="spec-value tabular-nums">30 Days</span>
+            <span class="spec-label">Automated minimized CDR retention</span>
+          </div>
+        </div>
+      </section>
+
+      <section id="architecture" class="block">
+        <div class="section-head">
+          <h2>Three transport layers, one clear contract.</h2>
+          <p>
+            Every conversation displays the exact transport carrying your packet or call leg —
+            never hiding network transitions or routing silently behind opaque states.
+          </p>
+        </div>
+
+        <div class="pillars">
+          <article class="pillar">
+            <span class="pillar-index">01.</span>
+            <h3>Cloud Hub</h3>
+            <p>
+              End-to-end encrypted messaging and peer-to-peer WebRTC voice/video using short-lived
+              ICE/TURN credentials and Redis-ready Socket.IO signaling.
+            </p>
+            <div class="pillar-meta tabular-nums">WebRTC &middot; E2EE &middot; Opus</div>
+          </article>
+          <article class="pillar">
+            <span class="pillar-index">02.</span>
+            <h3>Mesh Radar</h3>
+            <p>
+              Local device discovery over Bluetooth Low Energy and Wi-Fi Direct with honest RSSI
+              signal strength, distance estimates, and multi-hop relay status.
+            </p>
+            <div class="pillar-meta tabular-nums">BLE &middot; Wi-Fi Direct &middot; ~200 m</div>
+          </article>
+          <article class="pillar">
+            <span class="pillar-index">03.</span>
+            <h3>Smart Dialer</h3>
+            <p>
+              Deterministic fallback from Mesh to VoIP to native Android SIM dialing when mobile
+              data degrades, with operator-gated telecom profiles.
+            </p>
+            <div class="pillar-meta tabular-nums">Auto &middot; Mesh &middot; VoIP &middot; SIM</div>
+          </article>
+        </div>
+      </section>
+
+      <section id="routing" class="block">
+        <div class="section-head">
+          <h2>Inspect the failover policy.</h2>
+          <p>
+            Select a transport mode below to review its privacy boundary, operational range, and
+            fallback behavior before deploying to mobile or enterprise teams.
+          </p>
+        </div>
+
+        <div class="route-controls" role="tablist" aria-label="Transport routing modes">
+          <button class="route-tab" role="tab" type="button" aria-selected="true" data-route="auto">Auto Failover</button>
+          <button class="route-tab" role="tab" type="button" aria-selected="false" data-route="mesh">Mesh Only</button>
+          <button class="route-tab" role="tab" type="button" aria-selected="false" data-route="voip">Internet VoIP</button>
+          <button class="route-tab" role="tab" type="button" aria-selected="false" data-route="gsm">SIM Fallback</button>
+        </div>
+
+        <div class="route-panel" role="tabpanel" id="route-panel">
+          <div>
+            <h3 id="route-title">Auto Failover (Mesh &rarr; VoIP &rarr; SIM)</h3>
+            <p id="route-desc">
+              Prefers nearby encrypted Mesh peers when in range, upgrades automatically to
+              peer-to-peer WebRTC over Wi-Fi or mobile data, and prompts native SIM handoff on
+              Android only if data connectivity cannot recover.
+            </p>
+          </div>
+          <dl class="route-facts">
+            <div class="route-fact">
+              <dt>Media path</dt>
+              <dd id="route-media">Peer-to-peer / TURN</dd>
+            </div>
+            <div class="route-fact">
+              <dt>Server sees content</dt>
+              <dd id="route-content">Never</dd>
+            </div>
+            <div class="route-fact">
+              <dt>Range</dt>
+              <dd id="route-range">Local &amp; global</dd>
+            </div>
+            <div class="route-fact">
+              <dt>Silent reroute</dt>
+              <dd id="route-reroute">Forbidden</dd>
+            </div>
+          </dl>
+        </div>
+      </section>
+
+      <section id="security" class="block">
+        <div class="section-head">
+          <h2>Security &amp; operational questions.</h2>
+          <p>
+            Straight answers on encryption, retention, and enterprise API verification. Full
+            specifications are maintained in the developer documentation.
+          </p>
+        </div>
+
+        <div class="faq-list">
+          <details class="faq-item">
+            <summary>Does voice or video media pass through the dsaialap signaling server?</summary>
+            <p>
+              No. Media flows peer-to-peer over WebRTC or through an external TURN relay using
+              short-lived HMAC credentials issued by <code>/api/calls/ice-servers</code>. Signaling
+              nodes only coordinate session setup, receipts, and prekey bundles.
+            </p>
+          </details>
+          <details class="faq-item">
+            <summary>What call metadata is retained and how is it protected?</summary>
+            <p>
+              Minimized call detail records are encrypted at rest with per-record HKDF-salted
+              AES-256-GCM envelopes using explicit 12-byte IVs and 16-byte authentication tags.
+              Call audio and message plaintext are never stored, and records purge automatically
+              after 30 days.
+            </p>
+          </details>
+          <details class="faq-item">
+            <summary>How do enterprise teams authenticate against the B2B API?</summary>
+            <p>
+              Pass your tenant key in the <code>x-dsaialap-key</code> request header. Keys stay in
+              memory inside the B2B Console and are never persisted to browser storage. Verify live
+              quotas, webhook readiness, and event delivery inside the
+              <a href="/b2b">B2B Portal</a>.
+            </p>
+          </details>
+        </div>
+      </section>
+    </main>
+
+    <footer class="container">
+      <span>dsaialap &middot; Header <code>x-dsaialap-key</code></span>
+      <div class="footer-links">
+        <a href="/b2b">B2B Portal</a>
+        <a href="/developers">Developers</a>
+        <a href="/health">Health</a>
+        <a href="/.well-known/security.txt">Security Policy</a>
+      </div>
+    </footer>
+
+    <script>
+      (function () {
+        var ROUTES = {
+          auto: {
+            title: "Auto Failover (Mesh \u2192 VoIP \u2192 SIM)",
+            desc: "Prefers nearby encrypted Mesh peers when in range, upgrades automatically to peer-to-peer WebRTC over Wi-Fi or mobile data, and prompts native SIM handoff on Android only if data connectivity cannot recover.",
+            media: "Peer-to-peer / TURN",
+            content: "Never",
+            range: "Local & global",
+            reroute: "Forbidden"
+          },
+          mesh: {
+            title: "Mesh Only (Off-Grid)",
+            desc: "Keeps signaling, voice, and encrypted messages strictly on local Bluetooth Low Energy and Wi-Fi Direct links. Zero mobile internet or carrier SIM access is attempted.",
+            media: "BLE / Wi-Fi Direct",
+            content: "Never",
+            range: "~200 m per hop",
+            reroute: "Forbidden"
+          },
+          voip: {
+            title: "Internet VoIP (WebRTC)",
+            desc: "Establishes adaptive-bitrate WebRTC audio and video over Wi-Fi or mobile data with audio-first fallback, exponential reconnect backoff, and client-side message queuing.",
+            media: "ICE / TURN SRTP",
+            content: "Never",
+            range: "Global",
+            reroute: "Forbidden"
+          },
+          gsm: {
+            title: "SIM Fallback (Native Dialer)",
+            desc: "Hands off calls explicitly to the Android native phone dialer when neither Mesh nor Internet is reachable, recording only a minimized fallback event for reliability visibility.",
+            media: "Carrier PSTN / GSM",
+            content: "Carrier network",
+            range: "Carrier coverage",
+            reroute: "Explicit prompt"
+          }
+        };
+
+        var tabs = document.querySelectorAll(".route-tab");
+        tabs.forEach(function (tab) {
+          tab.addEventListener("click", function () {
+            var key = tab.getAttribute("data-route");
+            var cfg = ROUTES[key];
+            if (!cfg) return;
+            tabs.forEach(function (t) {
+              t.setAttribute("aria-selected", t === tab ? "true" : "false");
+            });
+            document.getElementById("route-title").textContent = cfg.title;
+            document.getElementById("route-desc").textContent = cfg.desc;
+            document.getElementById("route-media").textContent = cfg.media;
+            document.getElementById("route-content").textContent = cfg.content;
+            document.getElementById("route-range").textContent = cfg.range;
+            document.getElementById("route-reroute").textContent = cfg.reroute;
+          });
+        });
+      })();
+    </script>
+    <script src="/theme.js" defer></script>
+  </body>
+</html>

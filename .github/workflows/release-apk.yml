@@ -1,0 +1,17 @@
+name: Release APK (Tag)
+
+on:
+  push:
+    tags:
+      - "v*"
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    uses: ./.github/workflows/build-apk.yml
+    with:
+      release_tag: ${{ github.ref_name }}
+      api_base_url: https://dsaialap.banglarvoice24news.com
+    secrets: inherit

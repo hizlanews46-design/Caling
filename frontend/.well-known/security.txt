@@ -1,0 +1,5 @@
+Contact: mailto:security@dsaialap.banglarvoice24news.com
+Expires: 2027-12-31T23:59:59.000Z
+Preferred-Languages: en, bn
+Canonical: https://dsaialap.banglarvoice24news.com/.well-known/security.txt
+Policy: https://dsaialap.banglarvoice24news.com/developers#operations

@@ -1,0 +1,55 @@
+{
+  "version": 2,
+  "ignoreCommand": "git diff --quiet HEAD^ HEAD -- frontend/ vercel.json",
+  "rewrites": [
+    {
+      "source": "/api/(.*)",
+      "destination": "https://dsaialap.banglarvoice24news.com/api/$1"
+    },
+    { "source": "/", "destination": "/frontend/index.html" },
+    { "source": "/b2b", "destination": "/frontend/b2b.html" },
+    { "source": "/b2b/", "destination": "/frontend/b2b.html" },
+    { "source": "/developers", "destination": "/frontend/developers.html" },
+    { "source": "/developers/", "destination": "/frontend/developers.html" },
+    { "source": "/tokens.css", "destination": "/frontend/tokens.css" },
+    { "source": "/theme.js", "destination": "/frontend/theme.js" },
+    { "source": "/favicon.svg", "destination": "/frontend/favicon.svg" },
+    { "source": "/og-image.svg", "destination": "/frontend/og-image.svg" },
+    { "source": "/robots.txt", "destination": "/frontend/robots.txt" },
+    { "source": "/sitemap.xml", "destination": "/frontend/sitemap.xml" },
+    { "source": "/llms.txt", "destination": "/frontend/llms.txt" },
+    { "source": "/.well-known/security.txt", "destination": "/frontend/.well-known/security.txt" },
+    { "source": "/404.html", "destination": "/frontend/404.html" }
+  ],
+  "headers": [
+    {
+      "source": "/(.*)",
+      "headers": [
+        { "key": "X-Frame-Options", "value": "DENY" },
+        { "key": "X-Content-Type-Options", "value": "nosniff" },
+        { "key": "Referrer-Policy", "value": "strict-origin-when-cross-origin" },
+        { "key": "Permissions-Policy", "value": "camera=(), microphone=(), geolocation=()" },
+        { "key": "Strict-Transport-Security", "value": "max-age=31536000; includeSubDomains" },
+        { "key": "Content-Security-Policy", "value": "default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data: https:; connect-src 'self' https: wss:; object-src 'none'; base-uri 'self'; form-action 'self'" }
+      ]
+    },
+    {
+      "source": "/api/(.*)",
+      "headers": [
+        { "key": "Cache-Control", "value": "no-store" }
+      ]
+    },
+    {
+      "source": "/(favicon\\.svg|og-image\\.svg)",
+      "headers": [
+        { "key": "Cache-Control", "value": "public, max-age=86400" }
+      ]
+    },
+    {
+      "source": "/(tokens\\.css|theme\\.js|robots\\.txt|sitemap\\.xml|llms\\.txt)",
+      "headers": [
+        { "key": "Cache-Control", "value": "public, max-age=3600" }
+      ]
+    }
+  ]
+}

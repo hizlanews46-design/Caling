@@ -1,0 +1,49 @@
+{
+  "version": 2,
+  "ignoreCommand": "git diff --quiet HEAD^ HEAD -- .",
+  "rewrites": [
+    {
+      "source": "/api/(.*)",
+      "destination": "https://dsaialap.banglarvoice24news.com/api/$1"
+    },
+    { "source": "/", "destination": "/index.html" },
+    { "source": "/b2b", "destination": "/b2b.html" },
+    { "source": "/b2b/", "destination": "/b2b.html" },
+    { "source": "/developers", "destination": "/developers.html" },
+    { "source": "/developers/", "destination": "/developers.html" },
+    {
+      "source": "/((?!index\\.html|b2b\\.html|developers\\.html|tokens\\.css|theme\\.js|favicon\\.ico|favicon\\.svg|og-image\\.svg|robots\\.txt|sitemap\\.xml|llms\\.txt|api/).*)",
+      "destination": "/index.html"
+    }
+  ],
+  "headers": [
+    {
+      "source": "/(.*)",
+      "headers": [
+        { "key": "X-Frame-Options", "value": "DENY" },
+        { "key": "X-Content-Type-Options", "value": "nosniff" },
+        { "key": "Referrer-Policy", "value": "strict-origin-when-cross-origin" },
+        { "key": "Permissions-Policy", "value": "camera=(), microphone=(), geolocation=()" },
+        { "key": "Strict-Transport-Security", "value": "max-age=31536000; includeSubDomains" }
+      ]
+    },
+    {
+      "source": "/api/(.*)",
+      "headers": [
+        { "key": "Cache-Control", "value": "no-store" }
+      ]
+    },
+    {
+      "source": "/(favicon\\.svg|og-image\\.svg)",
+      "headers": [
+        { "key": "Cache-Control", "value": "public, max-age=86400" }
+      ]
+    },
+    {
+      "source": "/(tokens\\.css|theme\\.js|robots\\.txt|sitemap\\.xml|llms\\.txt)",
+      "headers": [
+        { "key": "Cache-Control", "value": "public, max-age=3600" }
+      ]
+    }
+  ]
+}

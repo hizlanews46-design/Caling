@@ -1,0 +1,265 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>dsaialap B2B Portal — Standalone Operations Console</title>
+    <meta name="theme-color" content="#000000" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Noto+Sans+Bengali:wght@400;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <script>
+      try {
+        var saved = localStorage.getItem("dsaialap-docs-theme");
+        var theme = saved === "light" || saved === "dark"
+          ? saved
+          : (window.matchMedia && window.matchMedia("(prefers-color-scheme: light)").matches ? "light" : "dark");
+        document.documentElement.setAttribute("data-theme", theme);
+        var meta = document.querySelector('meta[name="theme-color"]');
+        if (meta) meta.setAttribute("content", theme === "light" ? "#ffffff" : "#000000");
+      } catch (_) {}
+    </script>
+    <style>
+      :root, html[data-theme="dark"] {
+        color-scheme: dark;
+        --canvas: #000000;
+        --surface: #0a0a0a;
+        --surface-raised: #141414;
+        --code-bg: #050505;
+        --border: rgba(245, 251, 249, 0.18);
+        --hairline: rgba(245, 251, 249, 0.12);
+        --border-strong: #87aba2;
+        --text: #f5fbf9;
+        --muted: #b6d1ca;
+        --accent: #3be0be;
+        --accent-ink: #031511;
+        --ok: #5ef290;
+        --warn: #fcd34d;
+        --bad: #ff8080;
+        --font-sans: "Plus Jakarta Sans", "Noto Sans Bengali", "Hind Siliguri", system-ui, sans-serif;
+        --font-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+      }
+      html[data-theme="light"] {
+        color-scheme: light;
+        --canvas: #ffffff;
+        --surface: #ffffff;
+        --surface-raised: #edf2f0;
+        --code-bg: #070d0b;
+        --border: rgba(0, 0, 0, 0.22);
+        --hairline: rgba(0, 0, 0, 0.14);
+        --border-strong: #263632;
+        --text: #000000;
+        --muted: #1f2e2a;
+        --accent: #074f43;
+        --accent-ink: #ffffff;
+        --ok: #0d4f26;
+        --warn: #6e2f00;
+        --bad: #920e0e;
+      }
+      *, *::before, *::after { box-sizing: border-box; }
+      body {
+        margin: 0;
+        font-family: var(--font-sans);
+        background: var(--canvas);
+        color: var(--text);
+        min-height: 100vh;
+        -webkit-font-smoothing: antialiased;
+      }
+      .wrap { max-width: 960px; margin: 0 auto; padding: 32px clamp(16px, 4vw, 32px) 64px; }
+      .topbar {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 16px;
+        padding-bottom: 20px;
+        margin-bottom: 28px;
+        border-bottom: 1px solid var(--hairline);
+      }
+      .brand { font-size: 19px; font-weight: 700; letter-spacing: -0.025em; color: var(--text); text-decoration: none; }
+      .theme-btn {
+        min-width: 48px;
+        min-height: 44px;
+        padding: 0 14px;
+        border-radius: 8px;
+        border: 1px solid var(--border-strong);
+        background: var(--surface);
+        color: var(--text);
+        font: inherit;
+        font-size: 13px;
+        font-weight: 600;
+        cursor: pointer;
+      }
+      .theme-btn:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+      h1 { margin: 0 0 8px; font-size: clamp(1.6rem, 3vw, 2.2rem); letter-spacing: -0.025em; }
+      .lead { margin: 0 0 24px; color: var(--muted); font-size: 15px; line-height: 1.6; }
+      .kpis {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 12px;
+        margin-bottom: 20px;
+      }
+      .kpi {
+        background: var(--surface);
+        border: 1px solid var(--border);
+        border-radius: 12px;
+        padding: 16px;
+      }
+      .kpi-label { font-size: 12px; color: var(--muted); display: block; margin-bottom: 6px; }
+      .kpi-val { font-family: var(--font-mono); font-size: 20px; font-weight: 600; font-variant-numeric: tabular-nums; }
+      .kpi-val.ok { color: var(--ok); }
+      .kpi-val.warn { color: var(--warn); }
+      .card {
+        background: var(--surface);
+        border: 1px solid var(--border);
+        border-radius: 14px;
+        padding: 24px;
+      }
+      .grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+      label { display: block; margin-bottom: 6px; font-size: 13px; font-weight: 600; }
+      input {
+        width: 100%;
+        min-height: 46px;
+        font: inherit;
+        font-size: 14px;
+        padding: 10px 12px;
+        border-radius: 8px;
+        border: 1px solid var(--border-strong);
+        background: var(--surface-raised);
+        color: var(--text);
+      }
+      input:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+      .actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 16px; }
+      button.btn {
+        min-height: 46px;
+        padding: 0 18px;
+        border-radius: 8px;
+        border: 1px solid var(--border-strong);
+        background: var(--surface-raised);
+        color: var(--text);
+        font: inherit;
+        font-size: 14px;
+        font-weight: 600;
+        cursor: pointer;
+      }
+      button.btn-primary { background: var(--accent); border-color: var(--accent); color: var(--accent-ink); }
+      button.btn:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+      code { font-family: var(--font-mono); color: var(--accent); background: var(--surface-raised); padding: 2px 6px; border-radius: 5px; }
+      pre {
+        margin: 18px 0 0;
+        padding: 16px;
+        border-radius: 8px;
+        border: 1px solid var(--border);
+        background: var(--code-bg);
+        color: #f5fbf9;
+        font-family: var(--font-mono);
+        font-size: 13px;
+        white-space: pre-wrap;
+        word-break: break-word;
+      }
+      pre:empty { display: none; }
+      @media (max-width: 700px) {
+        .kpis, .grid { grid-template-columns: 1fr; }
+      }
+    </style>
+  </head>
+  <body>
+    <main class="wrap">
+      <header class="topbar">
+        <a class="brand" href="/">dsaialap</a>
+        <button id="theme-toggle" class="theme-btn" type="button" aria-label="Toggle theme">High Contrast</button>
+      </header>
+
+      <h1>Enterprise B2B Portal</h1>
+      <p class="lead">
+        Standalone console for verifying tenant credentials, quota tier, and webhook readiness via
+        <code>x-dsaialap-key</code>. Keys stay in browser memory only.
+      </p>
+
+      <section class="kpis" aria-label="Tenant summary">
+        <div class="kpi"><span class="kpi-label">Tier</span><span class="kpi-val" id="kpi-tier">&mdash;</span></div>
+        <div class="kpi"><span class="kpi-label">Rate Limit</span><span class="kpi-val" id="kpi-rpm">&mdash;</span></div>
+        <div class="kpi"><span class="kpi-label">Webhook</span><span class="kpi-val" id="kpi-wh">&mdash;</span></div>
+      </section>
+
+      <section class="card">
+        <div class="grid">
+          <div>
+            <label for="base">API base URL</label>
+            <input id="base" value="https://dsaialap.banglarvoice24news.com" />
+          </div>
+          <div>
+            <label for="key">API key</label>
+            <input id="key" type="password" autocomplete="off" placeholder="tenant key" />
+          </div>
+        </div>
+        <div class="actions">
+          <button id="go" class="btn btn-primary" type="button">Check /api/b2b/v1/me</button>
+          <button id="usage" class="btn" type="button">Check /api/b2b/v1/usage</button>
+          <button id="clear" class="btn" type="button">Clear Key</button>
+        </div>
+        <pre id="out" aria-live="polite"></pre>
+      </section>
+    </main>
+
+    <script>
+      (function () {
+        var btnTheme = document.getElementById("theme-toggle");
+        function syncLabel() {
+          var t = document.documentElement.getAttribute("data-theme") || "dark";
+          btnTheme.textContent = t === "light" ? "OLED Dark" : "High Contrast";
+          btnTheme.setAttribute("aria-pressed", t === "light" ? "true" : "false");
+          var meta = document.querySelector('meta[name="theme-color"]');
+          if (meta) meta.setAttribute("content", t === "light" ? "#ffffff" : "#000000");
+        }
+        syncLabel();
+        btnTheme.addEventListener("click", function () {
+          var next = document.documentElement.getAttribute("data-theme") === "light" ? "dark" : "light";
+          document.documentElement.setAttribute("data-theme", next);
+          try { localStorage.setItem("dsaialap-docs-theme", next); } catch (_) {}
+          syncLabel();
+        });
+
+        async function call(path) {
+          var base = document.getElementById("base").value.replace(/\/$/, "");
+          var key = document.getElementById("key").value.trim();
+          var out = document.getElementById("out");
+          if (!key) {
+            out.textContent = "Enter a tenant x-dsaialap-key first.";
+            return;
+          }
+          out.textContent = "Loading…";
+          try {
+            var res = await fetch(base + path, { headers: { "x-dsaialap-key": key } });
+            var json = await res.json();
+            out.textContent = JSON.stringify(json, null, 2);
+            var d = json && json.data ? json.data : json;
+            if (res.ok && d) {
+              if (d.tier) {
+                var tierEl = document.getElementById("kpi-tier");
+                tierEl.textContent = String(d.tier);
+                tierEl.className = "kpi-val ok";
+              }
+              if (typeof d.rpm === "number") document.getElementById("kpi-rpm").textContent = d.rpm + " rpm";
+              if (typeof d.webhookConfigured === "boolean") {
+                var whEl = document.getElementById("kpi-wh");
+                whEl.textContent = d.webhookConfigured ? "Configured" : "Unset";
+                whEl.className = "kpi-val " + (d.webhookConfigured ? "ok" : "warn");
+              }
+            }
+          } catch (err) {
+            out.textContent = String(err);
+          }
+        }
+        document.getElementById("go").addEventListener("click", function () { call("/api/b2b/v1/me"); });
+        document.getElementById("usage").addEventListener("click", function () { call("/api/b2b/v1/usage"); });
+        document.getElementById("clear").addEventListener("click", function () {
+          document.getElementById("key").value = "";
+          document.getElementById("out").textContent = "";
+        });
+      })();
+    </script>
+  </body>
+</html>

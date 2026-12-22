@@ -1,0 +1,96 @@
+# Render Blueprint for dsaialap / Nexus Comm backend (signaling + API only).
+# Media NEVER flows through this service (WebRTC P2P + external TURN relay).
+#
+# Monorepo note:
+# - Installs from the repository root so `npm ci` uses the root `package-lock.json`
+#   and npm workspaces (`workspaces: ["backend"]`).
+#
+# Plan note:
+# - Render Free (512 MB) sleeps after 15 minutes of inactivity and takes ~50-60s
+#   to wake, which drops Socket.io signaling and misses incoming calls.
+# - Production signaling requires an always-on plan such as Starter ($7/mo,
+#   0.5 CPU, 512 MB RAM). Keep ONE process (no cluster mode).
+#
+# Database note (Supabase Postgres):
+# - DATABASE_URL -> Supabase Transaction Pooler (port 6543) with
+#                   ?pgbouncer=true&connection_limit=1
+# - DIRECT_URL   -> Supabase Direct Connection (port 5432) for Prisma Migrate.
+# - Migrations run via preDeployCommand, NOT inside server startup.
+
+services:
+  - type: web
+    name: dsaialap-api
+    runtime: node
+    plan: starter
+    region: singapore
+    branch: main
+    buildCommand: npm ci && npm run build
+    preDeployCommand: npx prisma migrate deploy --schema=backend/prisma/schema.prisma
+    startCommand: node backend/dist/index.js
+    healthCheckPath: /health
+    autoDeploy: true
+    buildFilter:
+      paths:
+        - backend/**
+        - package.json
+        - package-lock.json
+        - render.yaml
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: NODE_OPTIONS
+        value: --max-old-space-size=256
+      - key: HOST
+        value: 0.0.0.0
+      - key: PORT
+        value: "10000"
+      - key: LOG_LEVEL
+        value: info
+      - key: ENABLE_CPAAS_LAYER
+        value: "false"
+      - key: ENABLE_TELECOM_FRAMEWORK
+        value: "false"
+      - key: ENABLE_INCOMING_CALL_PUSH
+        value: "false"
+      - key: SIGNALING_PING_INTERVAL_MS
+        value: "25000"
+      - key: SIGNALING_MAX_BUFFER_SIZE
+        value: "1048576"
+      - key: TURN_TTL_SECONDS
+        value: "3600"
+      - key: STUN_URLS
+        value: stun:stun.l.google.com:19302
+      - key: DATABASE_URL
+        sync: false
+      - key: DIRECT_URL
+        sync: false
+      - key: REDIS_URL
+        sync: false
+      - key: JWT_ACCESS_SECRET
+        generateValue: true
+      - key: JWT_REFRESH_SECRET
+        generateValue: true
+      - key: BACKUP_KEY_PEPPER
+        generateValue: true
+      - key: CORS_ORIGINS
+        sync: false
+      - key: MASKED_ORIGINS
+        sync: false
+      - key: DSAIALAP_B2B_KEYS
+        sync: false
+      - key: TURN_URLS
+        sync: false
+      - key: TURN_STATIC_AUTH_SECRET
+        sync: false
+      - key: SMS_API_URL
+        sync: false
+      - key: SMS_API_KEY
+        sync: false
+      - key: SMS_API_FROM
+        sync: false
+      - key: FCM_PROJECT_ID
+        sync: false
+      - key: FCM_CLIENT_EMAIL
+        sync: false
+      - key: FCM_PRIVATE_KEY
+        sync: false

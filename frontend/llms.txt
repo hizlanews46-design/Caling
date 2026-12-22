@@ -1,0 +1,23 @@
+# dsaialap
+
+> Hybrid end-to-end encrypted communication platform combining cloud messaging & WebRTC calling, 200m off-grid BLE/Wi-Fi Direct mesh calling, and automatic VoIP-to-SIM fallback.
+
+## Public Pages
+- [Home](https://dsaialap.banglarvoice24news.com/): Product overview for encrypted cloud messaging, off-grid mesh radar, and smart dialer fallback.
+- [Developer Documentation](https://dsaialap.banglarvoice24news.com/developers): REST API reference, authentication, Socket.io signaling events, ICE/TURN configuration, B2B API keys, signed webhooks, rate limits, error codes, and self-hosting operations.
+- [Enterprise B2B Portal](https://dsaialap.banglarvoice24news.com/b2b): Interactive checker for tenant keys (`x-dsaialap-key`) against `/api/b2b/v1/me`.
+
+## Core API Surface
+- Health: `GET /health`
+- Public limits metadata: `GET /api/meta/limits`
+- Auth: `POST /api/auth/otp/request`, `POST /api/auth/otp/verify`, `POST /api/auth/refresh`, `POST /api/auth/logout`, `POST /api/auth/backup/*`
+- Calls & TURN (auth required): `GET /api/calls/ice-servers`, `GET /api/calls/history`, `GET/POST /api/calls/sim-fallback`
+- Messages (auth required): `GET /api/messages`, `GET /api/messages/threads`, `POST /api/messages`
+- Users & E2EE prekeys (auth required): `GET/PATCH /api/users/me`, `GET /api/users/lookup/:phone`, `PUT /api/users/e2ee/bundle`, `GET /api/users/e2ee/bundle/:userId`
+- B2B (`x-dsaialap-key`): `GET /api/b2b/v1/health`, `GET /api/b2b/v1/me`, `GET /api/b2b/v1/usage`, `POST /api/b2b/v1/events`, `POST /api/b2b/v1/webhooks/test`
+- Real-time signaling: Socket.io Engine.IO v4 WebSocket (`/socket.io/`) supporting `call:offer`, `call:answer`, `call:ice`, `call:hangup`, `message:send`, `message:incoming`, `message:receipt`, `message:delivered`, `message:read`, `e2ee:prekey`, `presence:ping`.
+
+## Security & Architecture
+- Media stays off the signaling backend (WebRTC P2P + external TURN relay).
+- Security policy: `https://dsaialap.banglarvoice24news.com/.well-known/security.txt`
+- Optional CPaaS and telecom framework layers default to disabled (`ENABLE_CPAAS_LAYER=false`, `ENABLE_TELECOM_FRAMEWORK=false`).

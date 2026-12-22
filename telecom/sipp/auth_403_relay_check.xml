@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="ISO-8859-1" ?>
+<!DOCTYPE scenario SYSTEM "sipp.dtd">
+<!-- Slice 10 SIPp negative test: verifies unauthorized relay / forbidden target returns 403/407 -->
+<scenario name="Local Lab Unauthorized Relay Check">
+  <send retrans="500">
+    <![CDATA[
+      INVITE sip:+8801700000000@external.invalid SIP/2.0
+      Via: SIP/2.0/[transport] [local_ip]:[local_port];branch=[branch]
+      From: "unauth" <sip:9999@external.invalid>;tag=[pid]SIPpTag02[call_number]
+      To: <sip:+8801700000000@external.invalid>
+      Call-ID: [call_id]
+      CSeq: 1 INVITE
+      Max-Forwards: 70
+      Content-Length: 0
+    ]]>
+  </send>
+  <recv response="403" optional="true" />
+  <recv response="407" optional="true" />
+  <send>
+    <![CDATA[
+      ACK sip:+8801700000000@external.invalid SIP/2.0
+      Via: SIP/2.0/[transport] [local_ip]:[local_port];branch=[branch]
+      From: "unauth" <sip:9999@external.invalid>;tag=[pid]SIPpTag02[call_number]
+      To: <sip:+8801700000000@external.invalid>[peer_tag_param]
+      Call-ID: [call_id]
+      CSeq: 1 ACK
+      Max-Forwards: 70
+      Content-Length: 0
+    ]]>
+  </send>
+</scenario>

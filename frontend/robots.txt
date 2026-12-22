@@ -1,0 +1,41 @@
+# Search & AI crawler policy for dsaialap
+User-agent: Googlebot
+Allow: /
+Allow: /developers
+Allow: /b2b
+Allow: /llms.txt
+Disallow: /api/
+Disallow: /socket.io/
+
+# Explicit AI search/retrieval crawler decisions:
+# Allow citation/search agents to index public docs; disallow private APIs.
+User-agent: OAI-SearchBot
+Allow: /
+Allow: /developers
+Allow: /llms.txt
+Disallow: /api/
+Disallow: /socket.io/
+
+User-agent: PerplexityBot
+Allow: /
+Allow: /developers
+Allow: /llms.txt
+Disallow: /api/
+Disallow: /socket.io/
+
+# Model-training crawlers disallowed by policy
+User-agent: GPTBot
+Disallow: /
+
+User-agent: Google-Extended
+Disallow: /
+
+User-agent: *
+Allow: /
+Allow: /developers
+Allow: /b2b
+Allow: /llms.txt
+Disallow: /api/
+Disallow: /socket.io/
+
+Sitemap: https://dsaialap.banglarvoice24news.com/sitemap.xml

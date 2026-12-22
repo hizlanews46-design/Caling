@@ -1,0 +1,83 @@
+# Reproducible Local SIP Lab (Slice 10 §10.5)
+# Internal-only Docker network — NO public PSTN route, NO phone numbers, NO production credentials.
+# Start: docker compose -f telecom/docker-compose.lab.yml up -d
+# Load test: docker compose -f telecom/docker-compose.lab.yml --profile loadtest run --rm sipp-uac
+
+services:
+  telecom-db:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_USER: ${TELECOM_LAB_DB_USER:-telecom_lab}
+      POSTGRES_PASSWORD: ${TELECOM_LAB_DB_PASSWORD:?Set TELECOM_LAB_DB_PASSWORD in local .env}
+      POSTGRES_DB: telecom_lab
+    networks:
+      - sip_lab_net
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${TELECOM_LAB_DB_USER:-telecom_lab} -d telecom_lab"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+  kamailio:
+    image: ghcr.io/kamailio/kamailio-ci:5.8-alpine
+    depends_on:
+      telecom-db:
+        condition: service_healthy
+    command: ["kamailio", "-DD", "-E", "-f", "/etc/kamailio/kamailio.cfg"]
+    volumes:
+      - ./kamailio/kamailio.cfg:/etc/kamailio/kamailio.cfg:ro
+    networks:
+      - sip_lab_net
+    # Bound strictly to loopback so it can never act as an open internet relay.
+    ports:
+      - "127.0.0.1:5060:5060/udp"
+      - "127.0.0.1:5060:5060/tcp"
+      - "127.0.0.1:5061:5061/tcp"
+
+  asterisk:
+    image: mlan/asterisk:alpine
+    environment:
+      LAB_EXT_1001_PASSWORD: ${LAB_EXT_1001_PASSWORD:?Set LAB_EXT_1001_PASSWORD in local .env}
+      LAB_EXT_1002_PASSWORD: ${LAB_EXT_1002_PASSWORD:?Set LAB_EXT_1002_PASSWORD in local .env}
+    volumes:
+      - ./asterisk/pjsip.conf:/etc/asterisk/pjsip.conf:ro
+      - ./asterisk/extensions.conf:/etc/asterisk/extensions.conf:ro
+    networks:
+      - sip_lab_net
+
+  rtpengine:
+    image: drachtio/rtpengine:latest
+    command:
+      - "--interface=private/0.0.0.0"
+      - "--listen-ng=0.0.0.0:2223"
+      - "--port-min=30000"
+      - "--port-max=30100"
+      - "--log-level=5"
+      - "--foreground"
+    networks:
+      - sip_lab_net
+
+  sipp-uas:
+    image: ctaloi/sipp:latest
+    profiles: ["loadtest"]
+    command: ["-sf", "/scenarios/uas_answer.xml", "-p", "5062", "-i", "sipp-uas", "-trace_err"]
+    volumes:
+      - ./sipp:/scenarios:ro
+    networks:
+      - sip_lab_net
+
+  sipp-uac:
+    image: ctaloi/sipp:latest
+    profiles: ["loadtest"]
+    depends_on:
+      - kamailio
+    command: ["-sf", "/scenarios/register_call.xml", "kamailio:5060", "-m", "5", "-l", "2", "-r", "1", "-trace_err"]
+    volumes:
+      - ./sipp:/scenarios:ro
+    networks:
+      - sip_lab_net
+
+networks:
+  sip_lab_net:
+    driver: bridge
+    internal: true

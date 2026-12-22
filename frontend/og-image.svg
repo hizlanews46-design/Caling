@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 630" width="1200" height="630" role="img" aria-label="dsaialap Developer Documentation">
+  <defs>
+    <radialGradient id="glow" cx="82%" cy="18%" r="55%">
+      <stop offset="0%" stop-color="#2fc9a8" stop-opacity="0.22"/>
+      <stop offset="100%" stop-color="#0b1412" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect width="1200" height="630" fill="#0b1412"/>
+  <rect width="1200" height="630" fill="url(#glow)"/>
+  <rect x="44" y="44" width="1112" height="542" rx="28" fill="#111e1b" stroke="#2fc9a8" stroke-opacity="0.28" stroke-width="2"/>
+
+  <!-- Brand monogram -->
+  <g transform="translate(96, 108)">
+    <rect width="64" height="64" rx="16" fill="#2fc9a8"/>
+    <path d="M20 19h11c7.18 0 13 5.82 13 13s-5.82 13-13 13H20V19z" fill="none" stroke="#06201b" stroke-width="5" stroke-linejoin="round"/>
+    <circle cx="31" cy="32" r="4" fill="#06201b"/>
+    <text x="84" y="45" fill="#eaf6f2" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="36" font-weight="800" letter-spacing="-0.8">dsaialap</text>
+  </g>
+
+  <text x="96" y="295" fill="#eaf6f2" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="68" font-weight="800" letter-spacing="-1.5">Developer Documentation</text>
+  <text x="96" y="362" fill="#9cb8b0" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="30" font-weight="500">Encrypted messaging, WebRTC signaling, offline mesh voice,</text>
+  <text x="96" y="406" fill="#9cb8b0" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="30" font-weight="500">SIM fallback, and signed B2B webhooks.</text>
+
+  <!-- Subtle bottom metadata line (zero operator/memory jargon) -->
+  <line x1="96" y1="478" x2="1104" y2="478" stroke="#eaf6f2" stroke-opacity="0.14" stroke-width="1.5"/>
+  <text x="96" y="528" fill="#2fc9a8" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="22" font-weight="600">API v1</text>
+  <text x="220" y="528" fill="#9cb8b0" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="22">REST · Socket.io · Webhooks · Flutter &amp; Node SDK examples</text>
+</svg>
