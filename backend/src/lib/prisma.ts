@@ -381,9 +381,13 @@ export async function connectPrisma(): Promise<void> {
     prismaMode = "real";
     logger.info("postgres connected");
   } catch (err) {
+    const failed = prisma;
     prismaMode = "fallback";
-    logger.warn({ err }, "postgres unavailable — falling back to in-memory Prisma mock");
     prisma = createMockPrismaClient();
+    await failed.$disconnect().catch(() => undefined);
+    const code = (err as { errorCode?: string } | null)?.errorCode;
+    const reason = err instanceof Error ? err.message.split("\n")[0] : String(err);
+    logger.warn({ code, reason }, "postgres unavailable — falling back to in-memory Prisma mock");
   }
 }
 
